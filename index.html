@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hussein Iprahim · Python and web developer</title>
+  <meta name="description" content="Hussein Iprahim builds small, finished tools: scrapers, APIs with tests, dashboards. Projects and code.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f0b429'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-size='16' font-weight='700' text-anchor='middle' fill='%23151307'%3EHI%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <p class="mark" id="mark"></p>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#approach">How I work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="headline"></h1>
+      <p class="pitch" id="pitch"></p>
+      <ul class="links" id="links"></ul>
+      <ul class="skills" id="skills" aria-label="Tools I use"></ul>
+    </section>
+
+    <section class="work wrap" id="work">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects by language"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="more" id="more"></p>
+    </section>
+
+    <section class="approach wrap" id="approach">
+      <h2>How I work</h2>
+      <ol class="principles">
+        <li>
+          <h3>It has to run</h3>
+          <p>Every project here has a test suite and a README with the real output of running it. If it is not tested, I do not call it finished.</p>
+        </li>
+        <li>
+          <h3>Small over clever</h3>
+          <p>A 400-line tool I can explain beats a framework I cannot debug at 2am. Most of these use the standard library before anything else.</p>
+        </li>
+        <li>
+          <h3>Say what it does</h3>
+          <p>Plain READMEs: what it is, how to run it, what the output looks like. No badges I did not earn.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="contact wrap" id="contact">
+      <h2>Get in touch</h2>
+      <p id="contact-line"></p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <p id="foot-name"></p>
+      <p class="foot-links" id="foot-links"></p>
+    </div>
+  </footer>
+
+  <script src="js/projects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
