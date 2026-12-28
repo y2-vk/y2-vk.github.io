@@ -2,7 +2,7 @@
 
 The showpiece: a single-page portfolio for Hussein Ibrahim, built with hand-written HTML, CSS and one JavaScript file. No framework, no build step, no dependencies.
 
-Live at **https://7ussein-hup.github.io** (GitHub Pages, served from this repository).
+Live at **https://y2-vk.github.io** (GitHub Pages, served from this repository).
 
 ![Hero](docs/hero.png)
 
@@ -23,7 +23,7 @@ window.SITE = {
   name: 'Hussein Ibrahim',
   title: 'Python developer',
   headline: 'Software that finishes the job.',
-  links: { github: 'https://github.com/7ussein-hup', email: '' },
+  links: { github: 'https://github.com/y2-vk', email: '' },
   featured: [ { name, tagline, stack, image, repo, tests }, ... ],
   groups: [ { title, blurb, projects: [ { name, line, stack, repo } ] }, ... ],
 };
