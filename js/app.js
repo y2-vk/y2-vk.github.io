@@ -43,8 +43,25 @@
   if (site.links.email) actions.append(link(`mailto:${site.links.email}`, 'Email me', 'btn btn-quiet'));
   actions.append(link('#work', 'See the work', 'btn btn-quiet'));
 
+  // Only projects whose repository is live are shown and counted, and each
+  // repository counts once even when it is also featured above.
+  const isLive = (project) => project.live !== false;
+  const everyProject = [...site.featured, ...site.groups.flatMap((group) => group.projects)];
+  const counted = [];
+  const seen = new Set();
+  everyProject.filter(isLive).forEach((project) => {
+    if (seen.has(project.name)) return;
+    seen.add(project.name);
+    counted.push(project);
+  });
+  const totalTests = counted.reduce((sum, project) => sum + (project.tests || 0), 0);
+
   const stats = $('stats');
-  site.stats.forEach((stat) => {
+  [
+    { value: String(counted.length), label: 'projects, all public' },
+    { value: String(totalTests), label: 'tests passing' },
+    { value: '4', label: 'languages and stacks' },
+  ].forEach((stat) => {
     const item = el('li');
     item.append(el('strong', null, stat.value), el('span', null, stat.label));
     stats.append(item);
@@ -52,7 +69,7 @@
 
   // -- featured --------------------------------------------------------
   const featured = $('feature-grid');
-  site.featured.forEach((project) => {
+  site.featured.filter((project) => project.live !== false).forEach((project) => {
     const card = el('article', 'feature');
     const media = el('a', 'feature-media');
     media.href = project.repo;
@@ -66,7 +83,7 @@
 
     const body = el('div', 'feature-body');
     const head = el('div', 'feature-head');
-    head.append(el('h3', 'mono', project.name), el('span', 'feature-tests', project.tests));
+    head.append(el('h3', 'mono', project.name), el('span', 'feature-tests', project.tests ? `${project.tests} tests` : 'screenshots in the repo'));
     body.append(head, el('p', 'feature-tagline', project.tagline));
     body.append(tagList(project.stack, 'stack'));
     body.append(link(project.repo, 'Code on GitHub ↗', 'feature-link'));
@@ -83,7 +100,7 @@
     head.append(el('h3', null, group.title), el('p', 'group-blurb', group.blurb));
 
     const list = el('ul', 'rows');
-    group.projects.forEach((project) => {
+    group.projects.filter((project) => project.live !== false).forEach((project) => {
       const row = el('li', 'row');
       const main = el('div', 'row-main');
       const title = el('h4', 'mono');
