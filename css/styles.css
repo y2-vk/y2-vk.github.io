@@ -161,6 +161,10 @@ a:focus-visible, button:focus-visible {
 /* ---------- about ---------- */
 .about { padding: clamp(2rem, 1rem + 3vw, 3.5rem) 0; }
 .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(1.5rem, 1rem + 3vw, 3.5rem); }
+.about-portrait {
+  display: block; width: min(100%, 230px); height: auto; margin: 0 0 1.8rem;
+  border: 1px solid var(--line); border-radius: 2px; filter: grayscale(1);
+}
 .about-copy p { color: var(--ink-soft); margin: 0 0 1rem; max-width: 56ch; }
 .about-copy p:first-child { color: var(--ink); font-size: 1.05rem; }
 .about-side h3 {
