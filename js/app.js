@@ -1,4 +1,5 @@
-/* Renders the page from window.SITE (see js/projects.js). */
+/* Renders the page from window.SITE. Nothing here is content: it all comes
+   from js/projects.js so the page can be edited without touching markup. */
 
 (function () {
   'use strict';
@@ -6,15 +7,16 @@
   const site = window.SITE;
   const $ = (id) => document.getElementById(id);
 
-  const setText = (id, text) => {
-    $(id).textContent = text;
-  };
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
 
   function link(href, label, className) {
-    const anchor = document.createElement('a');
+    const anchor = el('a', className, label);
     anchor.href = href;
-    anchor.textContent = label;
-    if (className) anchor.className = className;
     if (href.startsWith('http')) {
       anchor.target = '_blank';
       anchor.rel = 'noopener';
@@ -22,123 +24,105 @@
     return anchor;
   }
 
-  function renderHeader() {
-    setText('mark', site.name);
-    setText('eyebrow', `${site.role} · ${site.location}`);
-    setText('headline', 'Tools that do the boring part, and hold up when things go wrong.');
-    setText('pitch', site.pitch);
-
-    const links = $('links');
-    links.innerHTML = '';
-    links.append(link(site.links.github, 'GitHub', 'btn'));
-    if (site.links.email) {
-      links.append(link(`mailto:${site.links.email}`, site.links.email, 'btn btn-quiet'));
-    }
-
-    const skills = $('skills');
-    skills.innerHTML = '';
-    site.skills.forEach((skill) => {
-      const item = document.createElement('li');
-      item.textContent = skill;
-      skills.append(item);
-    });
+  function tagList(items, className) {
+    const list = el('ul', className);
+    items.forEach((item) => list.append(el('li', null, item)));
+    return list;
   }
 
-  function projectCard(project) {
-    const article = document.createElement('article');
-    article.className = 'card';
-    article.dataset.language = project.language;
+  // -- header and hero -------------------------------------------------
+  $('mark-name').textContent = site.name;
+  $('nav-github').href = site.links.github;
 
-    const head = document.createElement('div');
-    head.className = 'card-head';
-    const title = document.createElement('h3');
-    title.textContent = project.title;
-    const lang = document.createElement('span');
-    lang.className = 'lang';
-    lang.textContent = project.language;
-    head.append(title, lang);
+  $('eyebrow').textContent = `${site.title} · ${site.location}`;
+  $('hero-title').textContent = site.headline;
+  $('hero-lede').textContent = site.intro;
 
-    const summary = document.createElement('p');
-    summary.className = 'card-summary';
-    summary.textContent = project.summary;
+  const actions = $('hero-actions');
+  actions.append(link(site.links.github, 'GitHub ↗', 'btn'));
+  if (site.links.email) actions.append(link(`mailto:${site.links.email}`, 'Email me', 'btn btn-quiet'));
+  actions.append(link('#work', 'See the work', 'btn btn-quiet'));
 
-    const details = document.createElement('ul');
-    details.className = 'card-details';
-    project.details.forEach((detail) => {
-      const item = document.createElement('li');
-      item.textContent = detail;
-      details.append(item);
-    });
+  const stats = $('stats');
+  site.stats.forEach((stat) => {
+    const item = el('li');
+    item.append(el('strong', null, stat.value), el('span', null, stat.label));
+    stats.append(item);
+  });
 
-    const foot = document.createElement('div');
-    foot.className = 'card-foot';
-    foot.append(link(project.repo, 'Code on GitHub →', 'card-link'));
+  // -- featured --------------------------------------------------------
+  const featured = $('feature-grid');
+  site.featured.forEach((project) => {
+    const card = el('article', 'feature');
+    const media = el('a', 'feature-media');
+    media.href = project.repo;
+    media.target = '_blank';
+    media.rel = 'noopener';
+    const image = el('img');
+    image.src = project.image;
+    image.alt = `Screenshot of ${project.name}`;
+    image.loading = 'lazy';
+    media.append(image);
 
-    article.append(head, summary, details, foot);
-    return article;
-  }
+    const body = el('div', 'feature-body');
+    const head = el('div', 'feature-head');
+    head.append(el('h3', 'mono', project.name), el('span', 'feature-tests', project.tests));
+    body.append(head, el('p', 'feature-tagline', project.tagline));
+    body.append(tagList(project.stack, 'stack'));
+    body.append(link(project.repo, 'Code on GitHub ↗', 'feature-link'));
 
-  function renderProjects() {
-    const grid = $('grid');
-    const filters = $('filters');
-    const languages = ['All', ...new Set(site.projects.map((project) => project.language))];
-    let active = 'All';
+    card.append(media, body);
+    featured.append(card);
+  });
 
-    function paint() {
-      grid.innerHTML = '';
-      site.projects
-        .filter((project) => active === 'All' || project.language === active)
-        .forEach((project) => grid.append(projectCard(project)));
-    }
+  // -- groups ----------------------------------------------------------
+  const groups = $('groups');
+  site.groups.forEach((group) => {
+    const section = el('section', 'group');
+    const head = el('div', 'group-head');
+    head.append(el('h3', null, group.title), el('p', 'group-blurb', group.blurb));
 
-    languages.forEach((language) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = language;
-      button.className = language === active ? 'chip chip-active' : 'chip';
-      button.setAttribute('aria-pressed', String(language === active));
-      button.addEventListener('click', () => {
-        active = language;
-        filters.querySelectorAll('button').forEach((other) => {
-          const on = other.textContent === language;
-          other.classList.toggle('chip-active', on);
-          other.setAttribute('aria-pressed', String(on));
-        });
-        paint();
-      });
-      filters.append(button);
+    const list = el('ul', 'rows');
+    group.projects.forEach((project) => {
+      const row = el('li', 'row');
+      const main = el('div', 'row-main');
+      const title = el('h4', 'mono');
+      title.append(link(project.repo, project.name, 'row-name'));
+      main.append(title, el('p', 'row-line', project.line));
+
+      const side = el('div', 'row-side');
+      side.append(tagList(project.stack, 'stack stack-small'));
+      row.append(main, side);
+      list.append(row);
     });
 
-    setText('more', `${site.projects.length} projects, all with tests and a README. More on GitHub.`);
-    paint();
-  }
+    section.append(head, list);
+    groups.append(section);
+  });
 
-  function renderContact() {
-    const contact = $('contact-line');
-    contact.innerHTML = '';
-    if (site.links.email) {
-      contact.append('Email me at ');
-      contact.append(link(`mailto:${site.links.email}`, site.links.email));
-      contact.append(' or open an issue on ');
-      contact.append(link(site.links.github, 'GitHub'));
-      contact.append('.');
-    } else {
-      contact.append('The fastest way to reach me is ');
-      contact.append(link(site.links.github, 'GitHub'));
-      contact.append('.');
-    }
-  }
+  // -- about -----------------------------------------------------------
+  const about = $('about-copy');
+  site.profile.forEach((paragraph) => about.append(el('p', null, paragraph)));
 
-  function renderFooter() {
-    setText('foot-name', `${site.name} · ${site.location}`);
-    const links = $('foot-links');
-    links.innerHTML = '';
-    links.append(link(site.links.github, 'GitHub'));
-    if (site.links.email) links.append(link(`mailto:${site.links.email}`, 'Email'));
-  }
+  const skills = $('skills');
+  site.skills.forEach((skill) => skills.append(el('li', null, skill)));
 
-  renderHeader();
-  renderProjects();
-  renderContact();
-  renderFooter();
+  const principles = $('principles');
+  site.principles.forEach((principle) => {
+    const item = el('li');
+    item.append(el('h4', null, principle.title), el('p', null, principle.body));
+    principles.append(item);
+  });
+
+  // -- contact and footer ----------------------------------------------
+  const contactLine = $('contact-line');
+  contactLine.textContent = site.links.email
+    ? 'Email is the fastest way to reach me. I answer questions about any of the projects above.'
+    : 'The fastest way to reach me is GitHub: open an issue on any repository, or send a message there.';
+
+  const contactLinks = $('contact-links');
+  contactLinks.append(link(site.links.github, 'GitHub ↗', 'btn'));
+  if (site.links.email) contactLinks.append(link(`mailto:${site.links.email}`, site.links.email, 'btn btn-quiet'));
+
+  $('foot-name').textContent = `${site.name} · ${site.location} · ${new Date().getFullYear()}`;
 })();

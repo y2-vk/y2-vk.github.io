@@ -3,71 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hussein Iprahim · Python and web developer</title>
-  <meta name="description" content="Hussein Iprahim builds small, finished tools: scrapers, APIs with tests, dashboards. Projects and code.">
+  <title>Hussein Ibrahim · Python developer</title>
+  <meta name="description" content="Hussein Ibrahim is a Python developer in Alexandria, Egypt. APIs with tests, command line tools, dashboards and small games, all public and all running.">
+  <meta name="theme-color" content="#0b0c0f">
+  <meta property="og:title" content="Hussein Ibrahim · Python developer">
+  <meta property="og:description" content="16 public projects: Python tools, APIs with tests, web apps and a small game.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5b544'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-size='15' font-weight='700' text-anchor='middle' fill='%23140f04'%3EHI%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f0b429'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-size='16' font-weight='700' text-anchor='middle' fill='%23151307'%3EHI%3C/text%3E%3C/svg%3E">
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
 
   <header class="site-head">
     <div class="wrap head-inner">
-      <p class="mark" id="mark"></p>
+      <a class="mark" href="#top"><span id="mark-name"></span></a>
       <nav aria-label="Sections">
         <a href="#work">Work</a>
-        <a href="#approach">How I work</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
+        <a class="nav-github" id="nav-github" href="#contact">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero wrap">
-      <p class="eyebrow" id="eyebrow"></p>
-      <h1 id="headline"></h1>
-      <p class="pitch" id="pitch"></p>
-      <ul class="links" id="links"></ul>
-      <ul class="skills" id="skills" aria-label="Tools I use"></ul>
-    </section>
-
-    <section class="work wrap" id="work">
-      <div class="section-head">
-        <h2>Selected work</h2>
-        <div class="filters" id="filters" role="group" aria-label="Filter projects by language"></div>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow" id="eyebrow"></p>
+        <h1 class="hero-title" id="hero-title"></h1>
+        <p class="hero-lede" id="hero-lede"></p>
+        <ul class="hero-actions" id="hero-actions"></ul>
+        <ul class="stats" id="stats" aria-label="At a glance"></ul>
       </div>
-      <div class="grid" id="grid"></div>
-      <p class="more" id="more"></p>
     </section>
 
-    <section class="approach wrap" id="approach">
-      <h2>How I work</h2>
-      <ol class="principles">
-        <li>
-          <h3>It has to run</h3>
-          <p>Every project here has a test suite and a README with the real output of running it. If it is not tested, I do not call it finished.</p>
-        </li>
-        <li>
-          <h3>Small over clever</h3>
-          <p>A 400-line tool I can explain beats a framework I cannot debug at 2am. Most of these use the standard library before anything else.</p>
-        </li>
-        <li>
-          <h3>Say what it does</h3>
-          <p>Plain READMEs: what it is, how to run it, what the output looks like. No badges I did not earn.</p>
-        </li>
-      </ol>
+    <section class="featured wrap" aria-labelledby="featured-title">
+      <div class="section-head">
+        <h2 id="featured-title"><span class="kicker">01</span> Selected work</h2>
+        <p class="section-note">Three that show the range: a data dashboard, a booking system, a designed page.</p>
+      </div>
+      <div class="feature-grid" id="feature-grid"></div>
     </section>
 
-    <section class="contact wrap" id="contact">
-      <h2>Get in touch</h2>
-      <p id="contact-line"></p>
+    <section class="work wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title"><span class="kicker">02</span> Everything else</h2>
+        <p class="section-note">Sixteen projects in total, grouped by what they are.</p>
+      </div>
+      <div class="groups" id="groups"></div>
+    </section>
+
+    <section class="about wrap" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <h2 id="about-title"><span class="kicker">03</span> About</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy" id="about-copy"></div>
+        <aside class="about-side">
+          <h3>Tools I reach for</h3>
+          <ul class="skills" id="skills"></ul>
+          <h3>How I work</h3>
+          <ol class="principles" id="principles"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div>
+          <h2 id="contact-title"><span class="kicker">04</span> Get in touch</h2>
+          <p id="contact-line"></p>
+        </div>
+        <ul class="contact-links" id="contact-links"></ul>
+      </div>
     </section>
   </main>
 
   <footer class="site-foot">
     <div class="wrap foot-inner">
       <p id="foot-name"></p>
-      <p class="foot-links" id="foot-links"></p>
+      <p class="foot-note">Built by hand: HTML, CSS and one JavaScript file. No framework.</p>
     </div>
   </footer>
 

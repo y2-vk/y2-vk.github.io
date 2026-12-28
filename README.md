@@ -1,47 +1,55 @@
 # Portfolio site
 
-A one-page portfolio built with plain HTML, CSS and a little JavaScript. No framework, no build step, no dependencies.
+The showpiece: a single-page portfolio for Hussein Ibrahim, built with hand-written HTML, CSS and one JavaScript file. No framework, no build step, no dependencies.
 
-![Portfolio](docs/site.png)
+Live at **https://7ussein-hup.github.io** (GitHub Pages, served from this repository).
 
-## What is in it
+![Hero](docs/hero.png)
 
-- Hero with name, role, location, pitch, GitHub link and the tools I use
-- Project grid with a language filter (All / Python / React / JavaScript / HTML+CSS)
-- "How I work" section, contact section, footer
-- Everything on the page is data: `js/projects.js` holds the site content and the project list, `js/app.js` renders it
-- Responsive down to 360px, keyboard focus states, skip link
+## What is on the page
+
+- **Hero**: name, title, location, a one-line positioning statement, three headline numbers
+- **Selected work**: three large cards with real screenshots of the running projects
+- **Everything else**: all sixteen projects grouped by discipline (Python, Web, Automation, Other), each with a line on what it does and the stack it uses
+- **About**: a short profile, the tools in use, and three principles about how the work is done
+- **Contact**: GitHub links, plus an email slot that appears everywhere the moment it is filled in
 
 ## Editing it
 
-All the content lives in `js/projects.js`:
+All the content lives in `js/projects.js`; the markup is a shell and `js/app.js` renders it. Add a project object and it appears in its group with its stack tags and link. Fill in `links.email` and it shows up in the header, the hero, the contact block and the footer.
 
 ```js
 window.SITE = {
-  name: 'Hussein Iprahim',
-  role: 'Python and web developer',
-  location: 'Alexandria, Egypt',
-  links: { github: 'https://github.com/7husein-hup', email: '' },
-  projects: [ { title, language, summary, details, repo }, ... ],
+  name: 'Hussein Ibrahim',
+  title: 'Python developer',
+  headline: 'Software that finishes the job.',
+  links: { github: 'https://github.com/7ussein-hup', email: '' },
+  featured: [ { name, tagline, stack, image, repo, tests }, ... ],
+  groups: [ { title, blurb, projects: [ { name, line, stack, repo } ] }, ... ],
 };
 ```
 
-Add an `email` and it appears in the header, the contact section and the footer. Add a project object and it shows up in the grid and in the filter automatically.
-
-## Run it
+## Run it locally
 
 ```bash
 python3 -m http.server 8000
 # http://localhost:8000
 ```
 
-Opening `index.html` directly also works, since the scripts are plain `<script>` tags rather than modules.
+Opening `index.html` directly also works: the scripts are plain `<script>` tags, not modules.
 
-## Notes
+## Design notes
 
-- The project list points at the repositories for the projects in this account. They are real repos with tests and READMEs, not placeholders.
-- No invented employers, clients or testimonials: the copy only claims work that is visible in the repos.
-- Screenshots in `docs/` were captured from this page with headless Chrome.
+- One accent colour, a lot of type: the layout is built on scale and spacing rather than borders and boxes
+- Screenshots are the real thing, captured from the running projects with headless Chrome, and committed under `assets/`
+- Responsive down to 360px, keyboard focus rings, a skip link, and `prefers-reduced-motion` respected
+- No invented employers, clients or testimonials: the only claims on the page are the projects, which are public and tested
+
+## Screenshots
+
+| Hero | Full page |
+| --- | --- |
+| ![Hero](docs/hero.png) | ![Full page](docs/site-full.png) |
 
 ## Licence
 
