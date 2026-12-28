@@ -24,7 +24,7 @@ window.SITE = {
     email: '',
   },
   stats: [
-    { value: '16', label: 'public projects' },
+    { value: '15', label: 'projects, all public' },
     { value: '269', label: 'tests passing' },
     { value: '4', label: 'languages and stacks' },
   ],
